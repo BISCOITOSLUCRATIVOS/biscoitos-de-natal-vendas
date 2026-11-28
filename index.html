@@ -66,14 +66,7 @@ src="https://www.facebook.com/tr?id=1109818678482541&ev=PageView&noscript=1"
   @keyframes pulseGreen{0%,100%{box-shadow:0 14px 30px rgba(20,122,67,.45);transform:scale(1)}50%{box-shadow:0 14px 40px rgba(20,122,67,.75);transform:scale(1.035)}}
   @media (prefers-reduced-motion: reduce){ .pulse,.pulse-green{animation:none} }
 
-  /* MARQUEE */
-  .marquee-bar{background:var(--green-vivid);color:#FFF8E0;overflow:hidden;position:relative;white-space:nowrap;border-bottom:2px solid var(--gold)}
-  .marquee-track{display:inline-block;padding-left:100%;animation:scroll-left 26s linear infinite}
-  .marquee-track span{padding:10px 48px;display:inline-block;font-size:14px;font-weight:700;letter-spacing:.02em}
-  .marquee-track span.sep{color:var(--gold-light)}
-  .marquee-track b{color:var(--gold-light)}
   @keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){ .marquee-track{animation:none;padding-left:20px} }
 
   /* HERO */
   .hero{background:
@@ -237,18 +230,6 @@ src="https://www.facebook.com/tr?id=1109818678482541&ev=PageView&noscript=1"
 <body>
 
 
-<!-- MARQUEE -->
-<div class="marquee-bar" role="note" aria-label="Aviso">
-  <div class="marquee-track">
-    <span>🎄 De <s>R$92</s> por <b>R$29,90</b> — kit completo pra vender no Natal</span>
-    <span class="sep">•</span>
-    <span>⏰ Preço de lançamento até <b>30/11</b> — faltam <b class="mqDays">—</b> dias até o Natal</span>
-    <span class="sep">•</span>
-    <span>🎄 De <s>R$92</s> por <b>R$29,90</b> — kit completo pra vender no Natal</span>
-    <span class="sep">•</span>
-    <span>⏰ Preço de lançamento até <b>30/11</b> — faltam <b class="mqDays">—</b> dias até o Natal</span>
-  </div>
-</div>
 
 
 <!-- HERO -->
@@ -590,22 +571,7 @@ src="https://www.facebook.com/tr?id=1109818678482541&ev=PageView&noscript=1"
   if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
   if(!location.hash){ window.scrollTo(0,0); }
 
-  function updateDateAndCountdown(){
-    try{
-      const now = new Date();
-      const dateFmt = new Intl.DateTimeFormat('pt-BR', { day:'2-digit', month:'long' }).format(now);
-      let year = now.getFullYear();
-      let xmas = new Date(year, 11, 25);
-      if(now > xmas){ xmas = new Date(year + 1, 11, 25); }
-      const diffDays = Math.max(0, Math.ceil((xmas - now) / (1000*60*60*24)));
-      document.querySelectorAll('.mqDate, .promoDate').forEach(function(el){ el.textContent = dateFmt; });
-      document.querySelectorAll('.mqDays').forEach(function(el){ el.textContent = diffDays; });
-    }catch(e){}
-  }
-  updateDateAndCountdown();
-  setInterval(updateDateAndCountdown, 60000);
-
-  function openLightbox(src){
+function openLightbox(src){
     document.getElementById('lightboxImg').src = src;
     document.getElementById('lightboxOverlay').classList.remove('hidden');
   }
