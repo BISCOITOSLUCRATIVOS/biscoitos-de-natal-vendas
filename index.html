@@ -68,6 +68,14 @@ src="https://www.facebook.com/tr?id=1109818678482541&ev=PageView&noscript=1"
 
   @keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
+  /* MARQUEE */
+  .marquee-bar{background:var(--green-vivid);color:#FFF8E0;overflow:hidden;position:relative;white-space:nowrap;border-bottom:2px solid var(--gold)}
+  .marquee-track{display:inline-block;padding-left:100%;animation:scroll-left 28s linear infinite}
+  .marquee-track span{padding:10px 48px;display:inline-block;font-size:14px;font-weight:700;letter-spacing:.02em}
+  .marquee-track span.sep{color:var(--gold-light)}
+  .marquee-track b{color:var(--gold-light)}
+  @media (prefers-reduced-motion: reduce){ .marquee-track{animation:none;padding-left:20px} }
+
   /* HERO */
   .hero{background:
       radial-gradient(1100px 500px at 50% -15%, rgba(212,175,55,.22), transparent 60%),
@@ -240,8 +248,18 @@ src="https://www.facebook.com/tr?id=1109818678482541&ev=PageView&noscript=1"
 </head>
 <body>
 
-
-
+<!-- MARQUEE -->
+<div class="marquee-bar" role="note" aria-label="Aviso">
+  <div class="marquee-track">
+    <span>🔥 Faltam só <b class="mqDays">—</b> dias até o Natal — quanto antes você começa, mais encomendas consegue entregar</span>
+    <span class="sep">•</span>
+    <span>🎄 Garanta seu kit agora e comece a vender ainda essa semana</span>
+    <span class="sep">•</span>
+    <span>🔥 Faltam só <b class="mqDays">—</b> dias até o Natal — quanto antes você começa, mais encomendas consegue entregar</span>
+    <span class="sep">•</span>
+    <span>🎄 Garanta seu kit agora e comece a vender ainda essa semana</span>
+  </div>
+</div>
 
 <!-- HERO -->
 <header class="hero">
@@ -591,6 +609,19 @@ src="https://www.facebook.com/tr?id=1109818678482541&ev=PageView&noscript=1"
 <script>
   if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
   if(!location.hash){ window.scrollTo(0,0); }
+
+  function updateCountdown(){
+    try{
+      const now = new Date();
+      let year = now.getFullYear();
+      let xmas = new Date(year, 11, 25);
+      if(now > xmas){ xmas = new Date(year + 1, 11, 25); }
+      const diffDays = Math.max(0, Math.ceil((xmas - now) / (1000*60*60*24)));
+      document.querySelectorAll('.mqDays').forEach(function(el){ el.textContent = diffDays; });
+    }catch(e){}
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
 
 function openLightbox(src){
     document.getElementById('lightboxImg').src = src;
