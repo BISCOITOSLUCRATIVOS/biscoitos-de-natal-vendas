@@ -587,6 +587,9 @@ src="https://www.facebook.com/tr?id=1109818678482541&ev=PageView&noscript=1"
 </div>
 
 <script>
+  if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
+  if(!location.hash){ window.scrollTo(0,0); }
+
   function updateDateAndCountdown(){
     try{
       const now = new Date();
